@@ -1,0 +1,464 @@
+{
+ "one": {
+  "call": [
+   [0.25, 1.539, "Box this lap. Box this lap."],
+   [2.039, 1.474, "Box, box. Box this lap."],
+   [3.763, 1.654, "And box this lap, box this lap."]
+  ],
+  "now": [
+   [5.667, 1.102, "Box, box, box."],
+   [7.019, 1.454, "Box, box. Box, box."]
+  ],
+  "worn": [
+   [8.723, 1.155, "Your tyres are finished."],
+   [10.128, 1.141, "Your tyres are worn out."]
+  ],
+  "wet": [
+   [11.519, 1.484, "It is too wet for these tyres."]
+  ],
+  "dry": [
+   [13.253, 1.206, "The track is drying out."]
+  ],
+  "later": [
+   [14.708, 1.581, "We will box at the end of this lap."]
+  ],
+  "cancel": [
+   [16.539, 1.839, "Change of plan. Stay out, stay out."]
+  ],
+  "busy": [
+   [18.628, 2.929, "Stay out, stay out. The crew is busy. We will box next lap."]
+  ],
+  "limiter": [
+   [21.806, 0.975, "Pit limiter on."],
+   [23.032, 1.734, "Watch your speed. Pit limiter on."]
+  ],
+  "tyre-hard": [
+   [25.016, 1.491, "You are getting the hard tyres."]
+  ],
+  "tyre-medium": [
+   [26.757, 1.539, "You are getting the medium tyres."]
+  ],
+  "tyre-soft": [
+   [28.546, 1.411, "You are getting the soft tyres."]
+  ],
+  "tyre-intermediate": [
+   [30.207, 1.481, "You are getting the intermediates."]
+  ],
+  "tyre-wet": [
+   [31.938, 1.634, "You are getting the full wet tyres."]
+  ],
+  "go": [
+   [33.822, 0.886, "Go, go, go!"]
+  ],
+  "quick": [
+   [34.958, 1.017, "That was a good stop."],
+   [36.225, 1.202, "Good stop, good stop."]
+  ],
+  "stuck": [
+   [37.676, 2.297, "Slow stop. Sorry about that, a wheel nut stuck."]
+  ],
+  "held": [
+   [40.224, 1.672, "Sorry, we had to hold you for traffic."]
+  ],
+  "push": [
+   [42.145, 0.909, "Head down now."],
+   [43.305, 1.331, "Okay, push now. Push."]
+  ],
+  "name-0": [
+   [44.886, 0.877, "Okay George."]
+  ],
+  "name-3": [
+   [46.013, 0.9, "Okay Lewis."]
+  ],
+  "name-6": [
+   [47.164, 0.957, "Okay Lando."]
+  ],
+  "name-9": [
+   [48.371, 0.946, "Okay Arvid."]
+  ],
+  "name-12": [
+   [49.567, 0.836, "Okay Ollie."]
+  ],
+  "name-15": [
+   [50.653, 0.981, "Okay Gabriel."]
+  ],
+  "name-18": [
+   [51.885, 1.084, "Okay Fernando."]
+  ],
+  "name-21": [
+   [53.219, 1.016, "Okay Valtteri."]
+  ],
+  "place-1": [
+   [54.485, 0.925, "You are P1."]
+  ],
+  "place-2": [
+   [55.66, 0.973, "You are P2."]
+  ],
+  "place-3": [
+   [56.883, 0.953, "You are P3."]
+  ],
+  "place-4": [
+   [58.087, 0.921, "You are P4."]
+  ],
+  "place-5": [
+   [59.257, 0.954, "You are P5."]
+  ],
+  "place-6": [
+   [60.461, 0.961, "You are P6."]
+  ],
+  "place-7": [
+   [61.673, 0.969, "You are P7."]
+  ],
+  "place-8": [
+   [62.892, 0.838, "You are P8."]
+  ],
+  "place-9": [
+   [63.98, 0.91, "You are P9."]
+  ],
+  "place-10": [
+   [65.139, 0.928, "You are P10."]
+  ],
+  "place-11": [
+   [66.317, 1.027, "You are P11."]
+  ],
+  "place-12": [
+   [67.594, 1.004, "You are P12."]
+  ],
+  "place-13": [
+   [68.849, 1.198, "You are P13."]
+  ],
+  "place-14": [
+   [70.296, 1.193, "You are P14."]
+  ],
+  "place-15": [
+   [71.739, 1.131, "You are P15."]
+  ],
+  "place-16": [
+   [73.12, 1.18, "You are P16."]
+  ],
+  "place-17": [
+   [74.55, 1.238, "You are P17."]
+  ],
+  "place-18": [
+   [76.038, 1.077, "You are P18."]
+  ],
+  "place-19": [
+   [77.365, 1.142, "You are P19."]
+  ],
+  "place-20": [
+   [78.757, 1.078, "You are P20."]
+  ],
+  "place-21": [
+   [80.085, 1.196, "You are P21."]
+  ],
+  "place-22": [
+   [81.531, 1.226, "You are P22."]
+  ]
+ },
+ "two": {
+  "call": [
+   [0.25, 1.565, "Box this lap. Box this lap."],
+   [2.065, 1.494, "Box, box. Box this lap."],
+   [3.809, 1.681, "And box this lap, box this lap."]
+  ],
+  "now": [
+   [5.74, 1.159, "Box, box, box."],
+   [7.149, 1.517, "Box, box. Box, box."]
+  ],
+  "worn": [
+   [8.916, 1.221, "Your tyres are finished."],
+   [10.387, 1.199, "Your tyres are worn out."]
+  ],
+  "wet": [
+   [11.836, 1.516, "It is too wet for these tyres."]
+  ],
+  "dry": [
+   [13.602, 1.173, "The track is drying out."]
+  ],
+  "later": [
+   [15.024, 1.594, "We will box at the end of this lap."]
+  ],
+  "cancel": [
+   [16.868, 1.998, "Change of plan. Stay out, stay out."]
+  ],
+  "busy": [
+   [19.117, 3.061, "Stay out, stay out. The crew is busy. We will box next lap."]
+  ],
+  "limiter": [
+   [22.427, 0.968, "Pit limiter on."],
+   [23.645, 1.845, "Watch your speed. Pit limiter on."]
+  ],
+  "tyre-hard": [
+   [25.74, 1.401, "You are getting the hard tyres."]
+  ],
+  "tyre-medium": [
+   [27.391, 1.538, "You are getting the medium tyres."]
+  ],
+  "tyre-soft": [
+   [29.179, 1.393, "You are getting the soft tyres."]
+  ],
+  "tyre-intermediate": [
+   [30.822, 1.486, "You are getting the intermediates."]
+  ],
+  "tyre-wet": [
+   [32.559, 1.548, "You are getting the full wet tyres."]
+  ],
+  "go": [
+   [34.357, 0.885, "Go, go, go!"]
+  ],
+  "quick": [
+   [35.492, 1.003, "That was a good stop."],
+   [36.745, 1.22, "Good stop, good stop."]
+  ],
+  "stuck": [
+   [38.215, 2.429, "Slow stop. Sorry about that, a wheel nut stuck."]
+  ],
+  "held": [
+   [40.895, 1.739, "Sorry, we had to hold you for traffic."]
+  ],
+  "push": [
+   [42.884, 0.854, "Head down now."],
+   [43.988, 1.325, "Okay, push now. Push."]
+  ],
+  "name-1": [
+   [45.563, 0.84, "Okay Kimi."]
+  ],
+  "name-4": [
+   [46.652, 0.856, "Okay Max."]
+  ],
+  "name-7": [
+   [47.758, 0.91, "Okay Oscar."]
+  ],
+  "name-10": [
+   [48.919, 0.855, "Okay Pierre."]
+  ],
+  "name-13": [
+   [50.023, 0.915, "Okay Rafael."]
+  ],
+  "name-16": [
+   [51.188, 0.911, "Okay Carlos."]
+  ],
+  "name-19": [
+   [52.349, 0.862, "Okay Lance."]
+  ],
+  "place-1": [
+   [53.461, 0.941, "You are P1."]
+  ],
+  "place-2": [
+   [54.652, 0.954, "You are P2."]
+  ],
+  "place-3": [
+   [55.856, 0.968, "You are P3."]
+  ],
+  "place-4": [
+   [57.074, 0.916, "You are P4."]
+  ],
+  "place-5": [
+   [58.24, 0.976, "You are P5."]
+  ],
+  "place-6": [
+   [59.466, 0.969, "You are P6."]
+  ],
+  "place-7": [
+   [60.685, 1.073, "You are P7."]
+  ],
+  "place-8": [
+   [62.008, 0.869, "You are P8."]
+  ],
+  "place-9": [
+   [63.127, 0.93, "You are P9."]
+  ],
+  "place-10": [
+   [64.307, 0.966, "You are P10."]
+  ],
+  "place-11": [
+   [65.523, 1.096, "You are P11."]
+  ],
+  "place-12": [
+   [66.869, 0.994, "You are P12."]
+  ],
+  "place-13": [
+   [68.112, 1.084, "You are P13."]
+  ],
+  "place-14": [
+   [69.446, 1.13, "You are P14."]
+  ],
+  "place-15": [
+   [70.826, 1.107, "You are P15."]
+  ],
+  "place-16": [
+   [72.182, 1.112, "You are P16."]
+  ],
+  "place-17": [
+   [73.544, 1.21, "You are P17."]
+  ],
+  "place-18": [
+   [75.004, 1.049, "You are P18."]
+  ],
+  "place-19": [
+   [76.303, 1.074, "You are P19."]
+  ],
+  "place-20": [
+   [77.627, 1.084, "You are P20."]
+  ],
+  "place-21": [
+   [78.961, 1.244, "You are P21."]
+  ],
+  "place-22": [
+   [80.455, 1.193, "You are P22."]
+  ]
+ },
+ "three": {
+  "call": [
+   [0.25, 1.771, "Box this lap. Box this lap."],
+   [2.271, 1.749, "Box, box. Box this lap."],
+   [4.27, 1.871, "And box this lap, box this lap."]
+  ],
+  "now": [
+   [6.391, 1.218, "Box, box, box."],
+   [7.859, 1.795, "Box, box. Box, box."]
+  ],
+  "worn": [
+   [9.904, 1.158, "Your tyres are finished."],
+   [11.312, 1.227, "Your tyres are worn out."]
+  ],
+  "wet": [
+   [12.789, 1.526, "It is too wet for these tyres."]
+  ],
+  "dry": [
+   [14.565, 1.207, "The track is drying out."]
+  ],
+  "later": [
+   [16.022, 1.667, "We will box at the end of this lap."]
+  ],
+  "cancel": [
+   [17.94, 2.2, "Change of plan. Stay out, stay out."]
+  ],
+  "busy": [
+   [20.39, 3.41, "Stay out, stay out. The crew is busy. We will box next lap."]
+  ],
+  "limiter": [
+   [24.05, 0.914, "Pit limiter on."],
+   [25.214, 1.934, "Watch your speed. Pit limiter on."]
+  ],
+  "tyre-hard": [
+   [27.398, 1.425, "You are getting the hard tyres."]
+  ],
+  "tyre-medium": [
+   [29.073, 1.613, "You are getting the medium tyres."]
+  ],
+  "tyre-soft": [
+   [30.936, 1.386, "You are getting the soft tyres."]
+  ],
+  "tyre-intermediate": [
+   [32.573, 1.493, "You are getting the intermediates."]
+  ],
+  "tyre-wet": [
+   [34.315, 1.645, "You are getting the full wet tyres."]
+  ],
+  "go": [
+   [36.21, 0.871, "Go, go, go!"]
+  ],
+  "quick": [
+   [37.331, 1.028, "That was a good stop."],
+   [38.609, 1.261, "Good stop, good stop."]
+  ],
+  "stuck": [
+   [40.12, 2.708, "Slow stop. Sorry about that, a wheel nut stuck."]
+  ],
+  "held": [
+   [43.078, 1.958, "Sorry, we had to hold you for traffic."]
+  ],
+  "push": [
+   [45.286, 0.825, "Head down now."],
+   [46.36, 1.472, "Okay, push now. Push."]
+  ],
+  "name-2": [
+   [48.082, 0.753, "Okay Charles."]
+  ],
+  "name-5": [
+   [49.085, 0.783, "Okay Isack."]
+  ],
+  "name-8": [
+   [50.117, 0.752, "Okay Liam."]
+  ],
+  "name-11": [
+   [51.119, 0.878, "Okay Franco."]
+  ],
+  "name-14": [
+   [52.247, 0.769, "Okay Nico."]
+  ],
+  "name-17": [
+   [53.266, 0.903, "Okay Alex."]
+  ],
+  "name-20": [
+   [54.419, 0.822, "Okay Checo."]
+  ],
+  "place-1": [
+   [55.491, 0.873, "You are P1."]
+  ],
+  "place-2": [
+   [56.615, 0.896, "You are P2."]
+  ],
+  "place-3": [
+   [57.76, 0.914, "You are P3."]
+  ],
+  "place-4": [
+   [58.925, 0.856, "You are P4."]
+  ],
+  "place-5": [
+   [60.03, 0.936, "You are P5."]
+  ],
+  "place-6": [
+   [61.217, 0.971, "You are P6."]
+  ],
+  "place-7": [
+   [62.438, 0.985, "You are P7."]
+  ],
+  "place-8": [
+   [63.672, 0.846, "You are P8."]
+  ],
+  "place-9": [
+   [64.768, 0.846, "You are P9."]
+  ],
+  "place-10": [
+   [65.864, 0.926, "You are P10."]
+  ],
+  "place-11": [
+   [67.04, 0.986, "You are P11."]
+  ],
+  "place-12": [
+   [68.276, 0.979, "You are P12."]
+  ],
+  "place-13": [
+   [69.505, 1.065, "You are P13."]
+  ],
+  "place-14": [
+   [70.82, 1.065, "You are P14."]
+  ],
+  "place-15": [
+   [72.135, 1.02, "You are P15."]
+  ],
+  "place-16": [
+   [73.404, 1.117, "You are P16."]
+  ],
+  "place-17": [
+   [74.772, 1.185, "You are P17."]
+  ],
+  "place-18": [
+   [76.206, 1.031, "You are P18."]
+  ],
+  "place-19": [
+   [77.487, 1.083, "You are P19."]
+  ],
+  "place-20": [
+   [78.821, 0.996, "You are P20."]
+  ],
+  "place-21": [
+   [80.067, 1.142, "You are P21."]
+  ],
+  "place-22": [
+   [81.459, 1.15, "You are P22."]
+  ]
+ }
+}

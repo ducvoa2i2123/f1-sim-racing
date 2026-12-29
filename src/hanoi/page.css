@@ -1,0 +1,31 @@
+/* The race page: the 3D view and the map share the window, and either can be the large one. */
+#race { position: fixed; inset: 0; background: #0b0d12; }
+#race > .world, #race > .map { position: absolute; overflow: hidden; }
+#race > .world { inset: 0; }
+#race.loading > .world, #race.loading > .map, #race.loading > .actions { visibility: hidden; }
+#race > .map { z-index: 1; right: 20px; bottom: 20px; width: min(400px, 42vw); height: min(400px, 52vh); }
+/* From the driver's seat, the steering wheel is where the map would be. It shows the speed and gear itself, so the map leaves them out. */
+#race:not(.map-first) > .world[data-view='cockpit'] ~ .map { top: 66px; bottom: auto; --size: max(150px, min(260px, 28vw, 40vh)); width: var(--size); height: var(--size); }
+#race:not(.map-first) > .world[data-view='cockpit'] ~ .map .telemetry { display: none; }
+#race:not(.map-first) > .world[data-view='cockpit'] ~ .map footer { bottom: 6px; }
+#race:not(.map-first) > .world[data-view='cockpit'] > .cameras { max-width: calc(100% - 60px - min(260px, 28vw)); }
+#race.map-first > .map { inset: 0; width: auto; height: auto; z-index: 0; }
+#race.map-first > .world { z-index: 1; inset: auto 20px 20px auto; width: min(420px, 40vw); height: min(236px, 30vh); }
+#race > .actions { position: absolute; z-index: 2; left: 20px; bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+#race > .actions button { padding: 10px 14px; border: 1px solid #5c6470; background: rgb(2 3 8 / 0.82); color: var(--ink); font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+#race > .actions button:hover { border-color: var(--ink); }
+#race > .actions button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: #0b0d12; }
+#race > .status { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: 16px; }
+#race > .status:empty { display: none; }
+/* Small windows: closer together, to stay clear of the map. */
+@media (max-width: 860px) {
+  #race > .actions { gap: 6px; }
+  #race > .actions button { padding-inline: 9px; }
+}
+/* Phones: the small picture sits above the buttons instead of beside them. */
+@media (max-width: 700px) {
+  #race > .map { width: min(300px, 100vw - 40px); height: 300px; bottom: 76px; }
+  #race.map-first > .world { inset: auto 20px 76px auto; width: min(260px, 60vw); height: 146px; }
+  #race > .actions { right: 20px; flex-wrap: nowrap; }
+  #race > .actions button { white-space: nowrap; }
+}

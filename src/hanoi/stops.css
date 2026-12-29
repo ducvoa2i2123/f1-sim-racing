@@ -1,0 +1,42 @@
+/* A list over the 3D view or the map: every team's pit stops, or the tyres. */
+#race > .panel { position: absolute; z-index: 3; left: 20px; top: 116px; width: min(372px, calc(100% - 40px)); max-height: calc(100% - 196px); overflow-y: auto; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 6px; background: rgb(14 14 21 / 0.93); font-family: 'Titillium Web', Barlow, sans-serif; font-size: 14px; line-height: 1.2; }
+/* The smaller map of the cockpit view pushes the camera buttons onto a second row. */
+#race:not(.map-first) > .world[data-view='cockpit'] ~ .panel { top: 160px; }
+/* In a tall or narrow window it goes beside the small map, so the car stays in sight above them. */
+@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+  #race:not(.map-first) > .world:not([data-view='cockpit']) ~ .panel { top: auto; bottom: 76px; max-height: min(476px, 57vh); }
+}
+@media (max-width: 760px) {
+  #race:not(.map-first) > .map:has(~ .panel:not([hidden])) { display: none; }
+}
+#race.map-first > .panel { left: auto; right: 20px; top: 66px; }
+/* Leaves the map's own buttons in sight, which are down that side in a wide window. */
+@media (min-width: 1000px) and (min-height: 600px) { #race.map-first > .panel { right: 104px; } }
+.panel header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 12px; }
+.panel h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.stops header button { padding: 8px 12px; border: 1px solid #5c6470; border-radius: 0; background: rgb(2 3 8 / 0.82); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.stops header button:hover:not(:disabled) { border-color: var(--ink); }
+.stops header button[aria-pressed='true'] { border-color: #ff9a3d; color: #ff9a3d; }
+.stops header button:disabled { color: #aab1bc; cursor: default; }
+.stops ol { list-style: none; margin: 0; padding: 0 0 4px; }
+.stops a { display: grid; grid-template-columns: 4px 96px 1fr 58px; align-items: center; gap: 10px; min-height: 30px; padding: 2px 12px 2px 0; color: inherit; text-decoration: none; }
+.stops a:hover { background: rgb(255 255 255 / 0.09); }
+.panel a:focus-visible, .panel button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.stops i { align-self: stretch; background: var(--team); }
+.stops b { font-weight: 600; white-space: nowrap; }
+.stops li[data-state='idle'] b { color: #c3c7cf; }
+.stops .now { display: flex; align-items: center; gap: 7px; min-width: 0; color: #aab1bc; white-space: nowrap; }
+.stops .now em { font-style: normal; font-weight: 700; color: var(--ink); }
+.stops .tyre { flex: none; width: 13px; height: 13px; border: 3px solid var(--tyre); border-radius: 50%; background: #0b0b10; }
+.stops .time { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.stops .time.live { color: #ffd84a; }
+.stops .time.best { color: #d08cff; }
+.stops li[data-state='ready'] .now em { color: #ff9a3d; }
+/* One light for each wheel, laid out as on the car, and a bar for the whole stop. */
+.stops .wheels { flex: none; display: grid; grid-template: 9px 9px / 6px 6px; gap: 2px 7px; }
+.stops .wheels span { border-radius: 2px; background: #5b5f69; }
+.stops .wheels .off { background: #ff4d42; }
+.stops .wheels .on { background: #ffd84a; }
+.stops .wheels .tight { background: #2ee84a; }
+.stops .bar { flex: 1; height: 6px; border-radius: 3px; background: #33363f; overflow: hidden; }
+.stops .bar span { display: block; height: 100%; background: #2ee84a; transform-origin: left; transform: scaleX(var(--done)); }

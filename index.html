@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>F1 car cutaway</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/viewer/main.ts"></script>
+  </head>
+  <body>
+    <nav aria-label="Views">
+      <a href="#car">Car</a>
+      <a href="#hanoi" data-page="race">Race</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#teams">Teams</a>
+      <a href="#tyres">Tyres</a>
+    </nav>
+    <main id="stage" aria-label="3D model of a Formula 1 car. Drag to turn it.">
+      <canvas id="view"></canvas>
+      <svg id="leaders" aria-hidden="true"></svg>
+      <div id="labels"></div>
+      <div id="controls">
+        <div id="views">
+          <button id="cockpit" type="button">Cockpit view</button>
+          <button id="onboard" type="button" hidden>Onboard view</button>
+          <button id="wings" type="button">Open the wings</button>
+          <button id="reset" type="button" hidden>Back to side view</button>
+        </div>
+        <div id="choices">
+          <label>Livery <select id="livery"></select></label>
+          <label id="seat" hidden>Driver <select id="driver"></select></label>
+          <fieldset id="fit"><legend>Tyres</legend></fieldset>
+        </div>
+      </div>
+      <p id="status" role="status">Building the car…</p>
+    </main>
+    <main id="race" class="loading" aria-label="The race" hidden>
+      <div class="world"></div>
+      <div class="map"></div>
+      <div class="actions">
+        <button type="button" data-do="pause">Pause</button>
+        <button type="button" data-do="restart">Restart</button>
+        <button type="button" data-do="swap">Map</button>
+        <button type="button" data-do="tyres">Tyres</button>
+        <button type="button" data-do="stops">Pit stops</button>
+        <button type="button" data-do="sound" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5Z" /><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4" /><path class="cross" d="m16 9.5 5 5m0-5-5 5" /></svg></button>
+      </div>
+      <p class="status" role="status">Building the circuit…</p>
+    </main>
+    <main id="tracks" aria-label="Tracks" hidden>
+      <div id="track-list"></div>
+    </main>
+    <main id="teams" aria-label="Teams" hidden>
+      <ul id="team-list"></ul>
+    </main>
+    <main id="tyres" aria-label="Tyres" hidden>
+      <section id="usage" aria-label="Tyre simulation"></section>
+      <ul id="tyre-list"></ul>
+      <label id="turn">Turn the tyres <input type="range" min="-180" max="180" step="1" /></label>
+      <section id="usage-charts" aria-label="Charts"></section>
+      <p id="tyre-status" role="status">Building the tyres…</p>
+    </main>
+  </body>
+</html>

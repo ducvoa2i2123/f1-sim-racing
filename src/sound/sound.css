@@ -1,0 +1,26 @@
+/* The sound settings, and what the race engineer says. */
+#race > .panel.sound { width: min(300px, calc(100% - 40px)); }
+.sound header button { min-width: 56px; padding: 8px 12px; border: 1px solid #5c6470; border-radius: 0; background: rgb(2 3 8 / 0.82); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.sound header button:hover { border-color: var(--ink); }
+.sound header button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: #0b0d12; }
+.sound label { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 12px; }
+.sound input { width: 150px; accent-color: var(--ink); }
+.sound .hint { margin: 0; padding: 4px 12px 12px; color: #aab1bc; }
+/* A loudspeaker, with waves when sound is on and a cross when it is off. */
+#race > .actions [data-do='sound'] { padding-block: 7px; }
+#race > .actions [data-do='sound'] svg { display: block; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#race > .actions [data-do='sound'] .cross, #race > .actions .off[data-do='sound'] .waves { display: none; }
+#race > .actions .off[data-do='sound'] .cross { display: block; }
+/* The row of buttons is full on a phone, and the top right corner is free. */
+@media (max-width: 440px) {
+  #race > .actions [data-do='sound'] { position: fixed; right: 20px; top: 66px; }
+  /* Below the map's own buttons, as the drivers' names run along the top. */
+  #race.map-first > .actions [data-do='sound'] { right: 11px; top: 268px; }
+}
+
+#race > .radio { position: absolute; z-index: 3; left: 50%; top: 116px; transform: translateX(-50%); width: max-content; max-width: min(430px, calc(100% - 40px)); margin: 0; padding: 7px 14px 9px 14px; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 1px 8px; border-left: 4px solid var(--team); border-radius: 0 6px 6px 0; background: rgb(14 14 21 / 0.93); font-family: 'Titillium Web', Barlow, sans-serif; font-size: 14px; line-height: 1.25; pointer-events: none; }
+#race > .radio b { font-weight: 700; }
+#race > .radio span { color: #aab1bc; }
+#race > .radio i { --bar: linear-gradient(var(--ink) 0 0) no-repeat; width: 18px; height: 12px; background: var(--bar) 0 50% / 2px 35%, var(--bar) 4px 50% / 2px 80%, var(--bar) 8px 50% / 2px 100%, var(--bar) 12px 50% / 2px 55%, var(--bar) 16px 50% / 2px 30%; }
+#race > .radio q { grid-column: 1 / -1; quotes: none; font-size: 17px; font-weight: 600; text-wrap: balance; }
+@media (max-width: 1100px) { #race > .radio { top: 160px; } }

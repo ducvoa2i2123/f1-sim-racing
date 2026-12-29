@@ -1,0 +1,35 @@
+/* The weather and the tyres of the whole field, over the 3D view or the map. */
+.usage header { flex-wrap: wrap; }
+.usage fieldset { display: flex; margin: 0; padding: 0; border: 0; }
+.usage legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.usage label { padding: 8px 10px; border: 1px solid #5c6470; margin-left: -1px; font-weight: 600; cursor: pointer; }
+.usage label:hover { border-color: var(--ink); position: relative; }
+.usage label:has(:checked) { border-color: var(--ink); background: var(--ink); color: #0b0d12; }
+.usage label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+.usage input { position: absolute; opacity: 0; pointer-events: none; }
+.usage p { margin: 0; padding: 0 12px; color: #aab1bc; }
+.usage .road { padding-block: 2px 8px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.usage .hint { padding-block: 6px 10px; }
+.usage ul { list-style: none; margin: 0; padding: 0; }
+.usage .kinds button { display: grid; grid-template-columns: 16px 98px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 2px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.usage .kinds button:hover:not(:disabled) { background: rgb(255 255 255 / 0.09); }
+.usage .kinds button:disabled { cursor: default; }
+.usage .kinds button[aria-pressed='true'] { background: rgb(255 154 61 / 0.2); box-shadow: inset 3px 0 #ff9a3d; }
+.usage .kinds i { width: 16px; height: 16px; border: 4px solid var(--tyre); border-radius: 50%; background: #0b0b10; }
+.usage .kinds b { font-weight: 600; }
+.usage .kinds span { color: #aab1bc; font-variant-numeric: tabular-nums; }
+.usage .kinds .best { color: #5fe07a; font-weight: 600; }
+.usage .mine { padding: 10px 12px 12px; border-top: 1px solid rgb(255 255 255 / 0.16); }
+.usage h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.usage .mine p { display: flex; align-items: center; gap: 8px; padding: 4px 0 8px; color: var(--ink); }
+.usage .state::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #3ecf5b; }
+.usage .state[data-mood='soon']::before { border-radius: 0; background: #ffc53d; }
+.usage .state[data-mood='bad']::before { border-radius: 0; background: #ff5b4d; transform: rotate(45deg); }
+/* Laid out as the wheels are on the car. */
+.usage .mine ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+.usage .mine li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+.usage .mine li b { font-size: 18px; font-weight: 600; }
+.usage .mine li span { color: #aab1bc; }
+.usage .mine li > i { flex: 1 0 100%; height: 5px; margin-top: 3px; border-radius: 3px; background: #33363f; overflow: hidden; }
+.usage .mine li i i { display: block; height: 100%; background: #d5dae2; transform-origin: left; }
+@media (max-height: 760px) { .usage .kinds button { min-height: 29px; } }

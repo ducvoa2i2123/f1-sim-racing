@@ -1,0 +1,21 @@
+{
+  "call": ["Box this lap. Box this lap.", "Box, box. Box this lap.", "And box this lap, box this lap."],
+  "now": ["Box, box, box.", "Box, box. Box, box."],
+  "worn": ["Your tyres are finished.", "Your tyres are worn out."],
+  "wet": ["It is too wet for these tyres."],
+  "dry": ["The track is drying out."],
+  "later": ["We will box at the end of this lap."],
+  "cancel": ["Change of plan. Stay out, stay out."],
+  "busy": ["Stay out, stay out. The crew is busy. We will box next lap."],
+  "limiter": ["Pit limiter on.", "Watch your speed. Pit limiter on."],
+  "tyre-hard": ["You are getting the hard tyres."],
+  "tyre-medium": ["You are getting the medium tyres."],
+  "tyre-soft": ["You are getting the soft tyres."],
+  "tyre-intermediate": ["You are getting the intermediates."],
+  "tyre-wet": ["You are getting the full wet tyres."],
+  "go": ["Go, go, go!"],
+  "quick": ["That was a good stop.", "Good stop, good stop."],
+  "stuck": ["Slow stop. Sorry about that, a wheel nut stuck."],
+  "held": ["Sorry, we had to hold you for traffic."],
+  "push": ["Head down now.", "Okay, push now. Push."]
+}

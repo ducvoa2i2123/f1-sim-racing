@@ -1,0 +1,259 @@
+/* The live map, after Formula 1's driver tracker. Sizes follow the tracker's own box, not the window, so the small one works anywhere. */
+.tracker {
+  --wide: Michroma, 'Titillium Web', sans-serif;
+  /* Purple needs a lighter shade for words than for the road. */
+  --fastest: #b95cff;
+  --fastest-ink: #d08cff;
+  --best: #2ee84a;
+  --slower: #fff200;
+  --soft: #c3c4d0;
+  --backing: rgb(35 34 47 / 0.86);
+  /* The 3D picture and buttons that the page puts over the map. Keep in step with src/hanoi/page.css. */
+  --picture-w: min(420px, 40cqw);
+  --picture-h: min(236px, 30cqh);
+  position: absolute; inset: 0; overflow: hidden; container: tracker / size; color: #fff; font-family: 'Titillium Web', sans-serif; line-height: 1.2;
+  background: linear-gradient(#060608, #17171e 36%, #2c2b38 70%, #45425a);
+}
+.tracker p, .tracker h2, .tracker ul, .tracker dl, .tracker dd { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+.tracker .field, .tracker canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tracker .keep { position: absolute; visibility: hidden; pointer-events: none; }
+.tracker .news { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The car */
+.tracker { --dot: 34px; --tag-w: 92px; --tag-h: 30px; }
+.tracker .dot, .tracker .tag { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.tracker .dot { width: var(--dot); height: var(--dot); margin: calc(var(--dot) / -2); border-radius: 50%; background: var(--team); box-shadow: 0 0 0 1.5px rgb(8 8 12 / 0.5), 0 0 0 calc(var(--dot) * 0.16) color-mix(in srgb, var(--team) 34%, transparent); }
+.tracker .tag { width: var(--tag-w); height: var(--tag-h); margin: calc(var(--dot) * -0.72 - var(--tag-h)) 0 0 calc(var(--tag-w) / -2); display: flex; align-items: center; justify-content: center; gap: 0.3em; border-radius: 99px; background: #fff; color: #08080c; font: 700 calc(var(--tag-h) * 0.55)/1 var(--wide); }
+.tracker .tag i { width: 0.26em; height: 1.2em; background: var(--team); }
+
+/* Small: the map, with a line of figures under it */
+.tracker.small { background: rgb(14 14 21 / 0.95); border: 1px solid rgb(255 255 255 / 0.22); border-radius: 6px; }
+.tracker.small { --dot: 18px; --tag-w: 54px; --tag-h: 19px; }
+.tracker.small :is(.keep, .cars, .tools, header, .key, .gauge svg, .rpm, .modes, .times) { display: none; }
+.tracker.small .field { pointer-events: none; }
+.tracker.small .telemetry { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid rgb(255 255 255 / 0.16); }
+.tracker.small .gauge { display: contents; }
+.tracker.small :is(.speed, .gear, .lap) { display: flex; align-items: baseline; gap: 6px; }
+.tracker.small :is(.speed, .gear, .lap) span { color: var(--soft); font-size: 13px; }
+.tracker.small :is(.speed, .gear) b { font: 400 21px/1 var(--wide); }
+.tracker.small .lap { order: 3; }
+.tracker.small .lap b { font-size: 21px; font-weight: 600; line-height: 1; }
+.tracker.small footer { position: absolute; left: 14px; bottom: 60px; color: var(--soft); font-size: 11px; }
+@container tracker (max-width: 330px) {
+  .tracker.small .telemetry { padding: 0 10px; gap: 6px; }
+  .tracker.small :is(.speed, .gear) b { font-size: 17px; }
+  .tracker.small .lap b { font-size: 18px; }
+  .tracker.small :is(.speed, .gear, .lap) { gap: 4px; }
+  .tracker.small :is(.speed, .gear, .lap) span { font-size: 12px; }
+}
+@container tracker (max-width: 260px) {
+  .tracker.small .telemetry { height: 78px; flex-wrap: wrap; align-content: center; gap: 8px; }
+  .tracker.small footer { bottom: 84px; left: 10px; }
+}
+
+/* Digits keep to equal boxes, so they do not shuffle about as they change. */
+.tracker :is(.speed, .rpm, .gear) i { display: inline-block; width: 1em; font-style: normal; text-align: center; }
+.tracker :is(.speed, .rpm, .gear) i:empty { width: 0; }
+.tracker.small .speed b { min-width: 3em; text-align: right; }
+
+/* Large: shared by every size of window */
+.tracker.large .field { touch-action: none; cursor: grab; }
+.tracker.large .field.over { cursor: pointer; }
+.tracker.large .field.held { cursor: grabbing; }
+.tracker.large .field:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+/* Fades the map out under the page's links, for when it is dragged or zoomed that far. */
+.tracker.large .links { inset: 0 0 auto; height: 56px; visibility: visible; background: linear-gradient(#070709 62%, transparent); }
+.tracker.large .actions { left: 0; bottom: 0; width: 480px; height: 80px; }
+.tracker.large .picture { right: 20px; bottom: 20px; width: var(--picture-w); height: var(--picture-h); }
+
+.tracker .tools { position: absolute; display: grid; gap: 10px; }
+.tracker .tools button { display: grid; place-items: center; width: var(--tool); height: var(--tool); padding: 0; border: 0; border-radius: 6px; background: #2f3147; color: #fff; cursor: pointer; }
+.tracker .tools button:hover { background: #43466a; }
+.tracker .tools svg { width: 74%; height: 74%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tracker .tools .dial { stroke-width: 3; stroke-dasharray: 1 4.97; stroke-linecap: butt; }
+.tracker .tools .needle { transform-origin: 24px 24px; stroke: none; }
+.tracker .tools .north { fill: #ff2b2b; }
+.tracker .tools .south { fill: #fff; }
+.tracker .tools [data-state='on'], .tracker .tools [data-state='turn'] { background: #fff; color: #17171f; }
+.tracker .tools [data-state='on'] svg, .tracker .tools [data-state='turn'] svg { fill: currentColor; }
+.tracker .tools [data-state='turn'] svg { rotate: -45deg; }
+
+.tracker .cars li.pit a { color: #ff9a3d; }
+.tracker .key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
+.tracker .key span { display: flex; align-items: center; gap: 7px; }
+.tracker .key span::before { content: ''; width: 20px; height: 5px; background: var(--best); }
+.tracker .key .fastest::before { background: var(--fastest); }
+.tracker .key .slower::before { background: var(--slower); }
+.tracker .key .line::before { width: 4px; height: 13px; background: #ff9a3d; }
+/* A backing, because the map can be dragged underneath. */
+.tracker.large footer { position: absolute; display: grid; gap: 4px; pointer-events: none; border-radius: 4px; background: var(--backing); box-shadow: 0 0 0 7px var(--backing); }
+.tracker.large .credit { color: var(--soft); font-size: 12px; }
+
+.tracker .cars a { display: flex; align-items: center; color: #d2d3dc; font: 400 14px/1 var(--wide); text-decoration: none; }
+.tracker .cars ol { list-style: none; margin: 0; padding: 0; }
+.tracker .cars a span { flex: none; width: 1.5em; font: 600 14px/1 'Titillium Web', sans-serif; font-variant-numeric: tabular-nums; text-align: right; }
+.tracker .cars i { flex: none; width: 4px; height: 18px; background: var(--team); }
+/* The tyres the car is on. */
+.tracker .cars b { flex: none; width: 10px; height: 10px; margin-left: auto; margin-right: 8px; border: 2.5px solid var(--tyre); border-radius: 50%; }
+.tracker .cars li:nth-child(odd) { background: #1f1f29; }
+.tracker .cars li:nth-child(even) { background: #282833; }
+.tracker .cars a:hover { background: #3b3c4b; color: #fff; }
+.tracker .cars [aria-current] { background: #50515e; color: #fff; font-weight: 700; }
+.tracker .cars a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+.tracker.large .gauge { position: relative; container-type: inline-size; aspect-ratio: 264 / 250; }
+.tracker .gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tracker .gauge path { fill: none; }
+.tracker .gauge .outer { stroke-width: 28; }
+.tracker .gauge .inner { stroke-width: 25; }
+.tracker .gauge .ring path { stroke: #1b1b26; }
+.tracker .gauge .fill path { stroke-dasharray: 0 2; }
+.tracker .gauge .speed-fill { stroke: #0b5fd8; }
+.tracker .gauge .throttle-fill { stroke: #147d35; }
+.tracker .gauge .brake-fill { stroke: #cf1420; }
+.tracker .gauge text { fill: #fff; text-anchor: middle; }
+.tracker .gauge .numbers { font: 400 10px var(--wide); }
+.tracker .gauge .names { font: 700 15px 'Titillium Web', sans-serif; letter-spacing: 1px; }
+.tracker.large .gauge p { position: absolute; left: 0; right: 0; text-align: center; line-height: 1; white-space: nowrap; }
+.tracker.large .gauge :is(.speed, .rpm) span { display: block; margin-top: 1.4cqw; font: 700 max(10px, 5cqw)/1 var(--wide); text-transform: uppercase; }
+.tracker.large .speed { top: 28.5cqw; }
+.tracker.large .speed b { font: 400 16cqw/1 var(--wide); }
+.tracker.large .rpm { top: 53cqw; }
+.tracker.large .rpm b { font: 400 8cqw/1 var(--wide); }
+.tracker.large .gauge .modes { top: 68.2cqw; left: 50%; right: auto; translate: -50% 0; display: grid; gap: 1cqw; font: 700 max(9px, 4.4cqw)/1 'Titillium Web', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+/* The straight mode light is on while the wings are open. The overtake one has an outline when the car may use it, and fills while it does. */
+.tracker.large .modes span { padding: 0.24em 0.6em 0.3em; border-radius: 0.35em; background: #1b1b26; box-shadow: inset 0 0 0 1px var(--ring, transparent); }
+.tracker.large .modes .straight.on { background: var(--best); color: #08080c; }
+.tracker.large .modes .overtake.ready { --ring: #ff9a3d; color: #ff9a3d; }
+.tracker.large .modes .overtake.on { background: #ff9a3d; color: #08080c; }
+.tracker.large .gear { top: 83.5cqw; }
+.tracker.large .gear span { margin-right: 0.5em; font-size: max(12px, 5.6cqw); font-weight: 700; text-transform: uppercase; }
+.tracker.large .gear b { font: 400 8.5cqw/1 var(--wide); }
+
+.tracker header i { background: var(--team); }
+.tracker header h2 { font: 700 18px/1.1 var(--wide); }
+.tracker .times div { display: flex; align-items: center; justify-content: space-between; }
+.tracker .times dt { text-transform: uppercase; white-space: nowrap; }
+.tracker .times .own:not(:empty) { padding: 0.12em 0.7em; border-radius: 99px; background: rgb(8 8 14 / 0.42); }
+.tracker .best { --mark: var(--best); }
+.tracker .times .best { color: var(--best); }
+.tracker .times .fastest { color: var(--fastest-ink); }
+.tracker .times :is(dd, .head) { font-variant-numeric: tabular-nums; }
+.tracker .times .grid { color: var(--fastest-ink); }
+.tracker .times .grid b { display: inline-block; width: 2.4em; color: #fff; font-weight: 600; text-align: right; }
+.tracker .times .slower { color: var(--slower); }
+
+/* Large, in a wide window: the picture's own layout */
+@container tracker (min-width: 1000px) and (min-height: 600px) {
+  .tracker.large > * { --col: clamp(122px, 8.2cqw, 146px); --panel: clamp(300px, 20.5cqw, 384px); --row: clamp(32px, 5cqh, 50px); --tool: clamp(46px, 3.4cqw, 64px); }
+  .tracker.large .side { position: absolute; inset: 0 auto 0 0; width: calc(var(--col) + var(--panel)); display: grid; grid-template-columns: var(--col) var(--panel); background: linear-gradient(100deg, #312f45, #30324a 45%, #282637); }
+  /* The buttons stand on the foot of the list. */
+  .tracker.large .cars { display: flex; flex-direction: column; min-height: 0; padding: 60px 0 78px; background: #101017; }
+  .tracker.large .cars ol { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  .tracker.large .cars h2 { flex: none; height: 30px; display: grid; place-items: center; background: #33333e; font-size: 14px; text-transform: uppercase; }
+  .tracker.large .cars a { height: clamp(24px, calc((100cqh - 168px) / 22), 42px); padding-left: calc(var(--col) * 0.07); gap: 9px; }
+  .tracker.large .cars i { height: min(18px, 60%); }
+  .tracker.large .telemetry { display: flex; flex-direction: column; padding: 60px 18px 90px; }
+  .tracker.large header { display: grid; grid-template-columns: 5px 1fr; gap: 2px 12px; padding: 4px 0 12px; border-bottom: 1px solid #55576e; }
+  .tracker.large header i { grid-row: span 2; }
+  .tracker.large header p { font-size: 15px; color: #e4e5ec; }
+  .tracker.large .lap { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; font-size: 16px; }
+  .tracker.large .lap b { font-size: 24px; font-weight: 600; line-height: 1; }
+  .tracker.large .gauge { flex: none; width: min(100%, 34cqh); margin: 1.6cqh auto 0; }
+  .tracker.large .times { margin-top: clamp(8px, 2.4cqh, 40px); font-size: 16px; }
+  .tracker.large .times div { display: grid; grid-template-columns: 1fr auto 6.9em; height: var(--row); padding: 0 6px; }
+  .tracker.large .times .grid { text-align: right; white-space: nowrap; }
+  .tracker.large .times .head { height: 20px; color: var(--soft); font-size: 13px; }
+  .tracker.large .times .head span:first-child { grid-column: 2; padding-right: 0.7em; }
+  .tracker.large .times .head span:last-child { padding-right: 3em; text-align: right; }
+  .tracker.large .times div:not(.head) + div { border-top: 1px solid #4a4b61; }
+  .tracker.large .tools { top: 66px; }
+  .tracker.large .tools.left { left: calc(var(--col) + var(--panel) + 18px); }
+  .tracker.large .tools.right { right: 18px; }
+  /* Above the page's buttons, which reach past the panel. */
+  .tracker.large footer { left: calc(var(--col) + var(--panel) + 20px); bottom: 78px; max-width: calc(100cqw - var(--col) - var(--panel) - var(--picture-w) - 64px); }
+}
+/* Beside them, where there is room for that. */
+@container tracker (min-width: 1400px) and (min-height: 600px) {
+  .tracker.large footer { left: max(calc(var(--col) + var(--panel) + 20px), 498px); bottom: 18px; }
+}
+@container tracker (min-width: 1500px) and (min-height: 800px) {
+  .tracker.large > * { --dot: 42px; --tag-w: 112px; --tag-h: 36px; }
+}
+
+/* Large, in a narrow or low window: cars along the top, telemetry beside the 3D picture */
+@container tracker not ((min-width: 1000px) and (min-height: 600px)) {
+  .tracker.large > *, .tracker.large .side > * { --tool: 44px; --beside: calc(100cqw - var(--picture-w) - 56px); }
+  .tracker.large .side { display: contents; }
+  .tracker.large .cars { position: absolute; inset: 56px 0 auto; background: #101017; }
+  .tracker.large .cars h2 { display: none; }
+  .tracker.large .cars ol { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tracker.large .cars li { flex: 1 0 90px; }
+  .tracker.large .cars a { justify-content: center; gap: 7px; height: 44px; }
+  .tracker.large .cars a span { width: auto; }
+  .tracker.large .cars b { margin-inline: 0; }
+  .tracker.large .times :is(.grid, .head) { display: none; }
+  /* The tilted circuit reaches both sides at the top, so its buttons go in the empty corner below. */
+  .tracker.large .tools { bottom: calc(var(--picture-h) + 88px); grid-auto-flow: column; gap: 8px; }
+  .tracker.large .tools.right { right: 20px; }
+  .tracker.large .tools.left { right: calc(28px + 3 * var(--tool) + 2 * 8px); }
+  .tracker.large footer { right: 20px; bottom: calc(var(--picture-h) + 28px); justify-items: end; text-align: right; }
+  .tracker.large .telemetry { position: absolute; left: 20px; bottom: 84px; width: var(--beside); display: grid; grid-template-columns: minmax(150px, 190px) minmax(170px, 1fr); grid-template-rows: auto auto 1fr; gap: 0 22px; align-items: center; border-radius: 4px; background: var(--backing); box-shadow: 0 0 0 9px var(--backing); }
+  .tracker.large .gauge { grid-area: 1 / 1 / 4 / 2; width: 100%; }
+  .tracker.large header { grid-area: 1 / 2; display: grid; grid-template-columns: 4px 1fr; gap: 0 9px; }
+  .tracker.large header i { grid-row: span 2; }
+  .tracker.large header h2 { font-size: 15px; }
+  .tracker.large header p { font-size: 13px; color: #e4e5ec; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tracker.large header b { display: none; }
+  .tracker.large .lap { grid-area: 2 / 2; display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; font-size: 14px; }
+  .tracker.large .lap b { font-size: 20px; font-weight: 600; line-height: 1.1; }
+  .tracker.large .times { grid-area: 3 / 2; font-size: 14px; }
+  .tracker.large .times div { height: 22px; }
+  .tracker .gauge .numbers { font-size: 15px; }
+  .tracker .gauge .numbers text:nth-child(even) { display: none; }
+}
+/* Phones, either way up */
+@container tracker (max-width: 700px) or (max-height: 599px) {
+  .tracker.large > * { --dot: 26px; --tag-w: 72px; --tag-h: 24px; }
+  .tracker.large .tools { top: 112px; bottom: auto; grid-auto-flow: row; }
+  .tracker.large .tools.left { left: 12px; right: auto; }
+  .tracker.large .tools.right { right: 12px; }
+  .tracker.large .telemetry { display: flex; flex-direction: column; align-items: stretch; }
+  .tracker.large :is(.telemetry header, .gauge svg, .rpm) { display: none; }
+  .tracker.large .gauge { aspect-ratio: auto; container-type: normal; width: auto; display: flex; align-items: center; gap: 8px; order: -1; }
+  .tracker.large .gauge p { position: static; }
+  .tracker.large .speed b { font-size: 22px; }
+  .tracker.large .gauge .speed span { display: inline; margin-left: 3px; font-size: 10px; }
+  .tracker.large .gear { margin-left: auto; }
+  .tracker.large .gear span { margin-right: 5px; font-size: 13px; }
+  .tracker.large .gear b { font-size: 22px; }
+  .tracker.large .gauge .modes { display: none; }
+}
+/* Upright, the picture and the buttons are stacked, with the main figures beside the picture and the times in a row above it. */
+@container tracker (max-width: 700px) {
+  .tracker.large > *, .tracker.large .side > * { --picture-w: min(260px, 60cqw); --picture-h: 146px; }
+  .tracker.large .actions { width: 100%; height: 76px; }
+  .tracker.large .picture { bottom: 76px; }
+  .tracker.large .telemetry { left: 0; bottom: 76px; width: 100%; padding: 0 20px; display: grid; grid-template: auto calc(var(--picture-h) / 2) calc(var(--picture-h) / 2) / 1fr var(--picture-w); gap: 0 12px; }
+  .tracker.large .telemetry { padding-top: 10px; background: #2b2a37; box-shadow: 0 80px #2b2a37; border-radius: 0; }
+  .tracker.large .times { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+  .tracker.large .times div { display: block; height: 38px; }
+  .tracker.large .times dt { color: var(--soft); font-size: 12px; }
+  .tracker.large .times .own:not(:empty) { padding: 0; background: none; }
+  .tracker.large .gauge { grid-area: 2 / 1; flex-direction: column; align-items: flex-start; align-self: start; gap: 7px; }
+  .tracker.large .speed b { font-size: 20px; }
+  .tracker.large .gauge .modes { display: grid; gap: 3px; order: 3; translate: none; font-size: 11px; }
+  .tracker.large .gear { margin-left: 0; }
+  .tracker.large .gear b { font-size: 18px; }
+  .tracker.large .lap { grid-area: 3 / 1; display: block; align-self: end; margin: 0; }
+  .tracker.large .lap b { display: block; }
+  .tracker.large footer { left: 20px; right: auto; bottom: calc(var(--picture-h) + 76px + 72px); justify-items: start; text-align: left; }
+}
+/* On its side, a phone has no height to spare for the list of cars. */
+@container tracker (min-width: 701px) and (max-height: 599px) {
+  .tracker.large :is(.cars, .key .line) { display: none; }
+  .tracker.large .telemetry { width: 180px; }
+  .tracker.large .tools { top: 66px; }
+  .tracker.large .tools.left { left: 220px; }
+  .tracker.large footer { right: 72px; bottom: calc(var(--picture-h) + 32px); }
+}
